@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Registration</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f8f9fa;
+            color: #333;
+        }
+        .newsletter-section {
+            background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+            color: white;
+            padding: 80px 0;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+        .newsletter-content {
+            text-align: center;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+        .newsletter-title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+        .newsletter-subtitle {
+            font-size: 1.2rem;
+            margin-bottom: 40px;
+            opacity: 0.9;
+        }
+        .newsletter-form {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 12px;
+            padding: 30px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+        }
+        .form-control, .form-select {
+            border: none;
+            border-radius: 8px;
+            padding: 12px 15px;
+            font-size: 1rem;
+            margin-bottom: 15px;
+        }
+        .form-control:focus, .form-select:focus {
+            box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.3);
+        }
+        .phone-input-group { display: flex; gap: 10px; }
+        .country-code-select { flex: 0 0 150px; }
+        .phone-number-input { flex: 1; }
+        .subscribe-btn {
+            background-color: #ff6b6b;
+            border: none;
+            color: white;
+            padding: 12px 30px;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            width: 100%;
+        }
+        .subscribe-btn:hover {
+            background-color: #ff5252;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+        .benefits { margin-top: 30px; display: flex; justify-content: center; flex-wrap: wrap; gap: 20px; }
+        .benefit-item { display: flex; align-items: center; gap: 10px; font-size: 0.9rem; opacity: 0.9; }
+        .benefit-icon { color: #ffd700; }
+        @media (max-width: 768px) {
+            .newsletter-title { font-size: 2rem; }
+            .phone-input-group { flex-direction: column; }
+            .country-code-select { flex: 1; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container my-5">
+        <section class="newsletter-section">
+            <div class="newsletter-content">
+                <h2 class="newsletter-title">Create Your Account</h2>
+                <p class="newsletter-subtitle">Join us today to unlock exclusive features and offers.</p>
+                
+                <div class="newsletter-form">
+                    <form id="registrationForm">
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <input type="text" id="subscriberName" class="form-control" placeholder="Full Name" required>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <input type="email" id="subscriberEmail" class="form-control" placeholder="Email Address or Email" required>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <input type="password" id="password" class="form-control" placeholder="Password" required minlength="8">
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <input type="password" id="confirmPassword" class="form-control" placeholder="Confirm Password" required minlength="8">
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <label for="countryCode" class="form-label">Phone Number (Optional)</label>
+                            <div class="phone-input-group">
+                                <select class="form-select country-code-select" id="countryCode">
+                                    <option value="" disabled selected>Select Country</option>
+                                </select>
+                                <input type="tel" id="phoneNumber" class="form-control phone-number-input" placeholder="Phone Number (Optional)">
+                            </div>
+                        </div>
+                        <button type="submit" class="subscribe-btn" id="registerBtn">
+                            <i class="fas fa-user-plus me-2"></i> REGISTER ACCOUNT
+                        </button>
+                        <button type="button" id="backButton" class="subscribe-btn mt-3">
+                            <i class="fa-solid fa-arrow-left me-2"></i> BACK HOME
+                        </button>
+                    </form>
+                </div>
+                
+                <div class="benefits">
+                    <div class="benefit-item">
+                        <i class="fas fa-lock benefit-icon"></i>
+                        <span>Secure and private</span>
+                    </div>
+                    <div class="benefit-item">
+                        <i class="fas fa-gift benefit-icon"></i>
+                        <span>Welcome bonus offers</span>
+                    </div>
+                    <div class="benefit-item">
+                        <i class="fas fa-headset benefit-icon"></i>
+                        <span>24/7 Support access</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Bootstrap JS bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            // Country code population
+            const countryCodes = [
+                { code: "+1", name: "United States", flag: "🇺🇸" },
+                { code: "+855", name: "Cambodia", flag: "🇰🇭" },
+                { code: "+44", name: "United Kingdom", flag: "🇬🇧" },
+                { code: "+91", name: "India", flag: "🇮🇳" },
+                { code: "+86", name: "China", flag: "🇨🇳" },
+                { code: "+49", name: "Germany", flag: "🇩🇪" },
+                { code: "+33", name: "France", flag: "🇫🇷" },
+                { code: "+81", name: "Japan", flag: "🇯🇵" },
+                { code: "+7", name: "Russia", flag: "🇷🇺" },
+                { code: "+55", name: "Brazil", flag: "🇧🇷" },
+                { code: "+61", name: "Australia", flag: "🇦🇺" },
+                { code: "+34", name: "Spain", flag: "🇪🇸" },
+                { code: "+39", name: "Italy", flag: "🇮🇹" },
+                { code: "+82", name: "South Korea", flag: "🇰🇷" },
+                { code: "+52", name: "Mexico", flag: "🇲🇽" },
+                { code: "+27", name: "South Africa", flag: "🇿🇦" }
+            ];
+            const countryCodeSelect = document.getElementById('countryCode');
+            countryCodes.forEach(country => {
+                const option = document.createElement('option');
+                option.value = country.code;
+                option.textContent = `${country.flag} ${country.name} (${country.code})`;
+                countryCodeSelect.appendChild(option);
+            });
+
+            // Form submission
+            const registrationForm = document.getElementById('registrationForm');
+            registrationForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                const name = document.getElementById('subscriberName').value.trim();
+                const email = document.getElementById('subscriberEmail').value.trim();
+                const password = document.getElementById('password').value;
+                const confirmPassword = document.getElementById('confirmPassword').value;
+                const code = countryCodeSelect.value;
+                const phone = document.getElementById('phoneNumber').value.trim();
+
+                if(password !== confirmPassword) {
+                    alert('Passwords do not match!');
+                    return;
+                }
+
+                let phoneText = code && phone ? ` with phone number: ${code} ${phone}` : '';
+                alert(`Registration Successful for ${name}${phoneText}`);
+                registrationForm.reset();
+            });
+
+            // Back button
+            document.getElementById('backButton').addEventListener('click', () => {
+                if(window.history.length > 1) window.history.back();
+                else window.location.href = '../index.html';
+            });
+        });
+    </script>
+</body>
+</html>
